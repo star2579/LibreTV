@@ -23,21 +23,37 @@ const CUSTOMER_SITES = {
         api: 'https://api.guangsuapi.com/api.php/provide/vod',
         name: '光速资源',
     },
-    zuida: {
-        api: 'https://api.zuidapi.com/api.php/provide/vod',
-        name: '最大资源',
-    },
     ikun: {
         api: 'https://ikunzyapi.com/api.php/provide/vod',
         name: '爱坤资源',
     },
-    wujin: {
-        api: 'https://api.wujinapi.me/api.php/provide/vod',
-        name: '无尽资源',
-    },
     ffzy: {
         api: 'https://cj.ffzyapi.com/api.php/provide/vod',
         name: '非凡资源',
+    },
+    jszy: {
+        api: 'https://jszyapi.com/api.php/provide/vod',
+        name: '极速资源',
+    },
+    jinying: {
+        api: 'https://jinyingzy.com/api.php/provide/vod',
+        name: '金鹰资源',
+    },
+    subo: {
+        api: 'https://subocaiji.com/api.php/provide/vod',
+        name: '速播资源',
+    },
+    iqiyi: {
+        api: 'https://iqiyizyapi.com/api.php/provide/vod',
+        name: '爱奇艺资源',
+    },
+    baidu: {
+        api: 'https://api.apibdzy.com/api.php/provide/vod',
+        name: '百度资源',
+    },
+    xinlang: {
+        api: 'https://api.xinlangapi.com/xinlangapi.php/provide/vod',
+        name: '新浪资源',
     }
 };
 
