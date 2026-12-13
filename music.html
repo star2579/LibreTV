@@ -572,8 +572,13 @@ au.addEventListener('error',function(){
   if(cur>=0&&lastAdvanceWasCache){lastAdvanceWasCache=false; msg('预取地址已失效，正在重新获取'); play(cur,true); return;}
   if(cur>=0)msg('这首播放失败（可能付费/下架），试试下一首');
 });
+var _earlyAdv=false;
 au.addEventListener('timeupdate',function(){
-  if(au.duration){$('prog').value=Math.floor(au.currentTime/au.duration*1000);}
+  if(au.duration){$('prog').value=Math.floor(au.currentTime/au.duration*1000);
+    /* 车机后台：歌曲结束后再 play() 会被系统拒绝，提前0.8秒在播放中切下一首（仅后台） */
+    if(document.hidden&&au.duration-au.currentTime<0.8&&au.currentTime>5&&!_earlyAdv){_earlyAdv=true;handleEnded();}
+    if(au.currentTime<5)_earlyAdv=false;
+  }
   if(lrcLines.length){
     var idx=-1;
     for(var i=0;i<lrcLines.length;i++){if(au.currentTime>=lrcLines[i].t)idx=i;else break;}
