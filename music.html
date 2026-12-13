@@ -65,7 +65,7 @@ header{padding:14px 16px 6px;font-size:22px;font-weight:bold}
 </div>
 <input id="prog" type="range" min="0" max="1000" value="0">
 </div>
-<audio id="au"></audio>
+<audio id="au" preload="auto" playsinline></audio>
 <script>
 var VK='https://api.vkeys.cn/v2/music/';
 var MT='https://api.injahow.cn/meting/';
@@ -550,6 +550,17 @@ function handleEnded(){
   lastAdvanceAt=now;
   advance();
 }
+
+/* 后台保活：屏幕唤醒锁 + 切后台/锁屏后自动续播 + 媒体会话状态 */
+var _wakeLock=null,_wantPlay=false;
+function reqWake(){try{if('wakeLock' in navigator&&!_wakeLock){navigator.wakeLock.request('screen').then(function(w){_wakeLock=w;w.addEventListener('release',function(){_wakeLock=null;});}).catch(function(){});}}catch(e){}}
+au.addEventListener('playing',function(){_wantPlay=true;reqWake();try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';}catch(e){}});
+au.addEventListener('pause',function(){try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';}catch(e){}});
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'){reqWake();if(_wantPlay&&au.paused&&au.src){au.play().catch(function(){});}}
+});
+setInterval(function(){if(_wantPlay&&au.paused&&!au.ended&&au.src&&au.readyState>0){au.play().catch(function(){});}},15000);
+
 au.addEventListener('ended',handleEnded);
 document.addEventListener('visibilitychange',function(){
   if(document.hidden)return;
